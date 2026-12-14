@@ -1,0 +1,16 @@
+﻿Fitur,Status,Hasil aktual,Bukti
+Input dan informasi,Lulus,"320x240, 15 FPS, 120 frame, 8 detik",video_asli.mp4
+Ekstraksi frame,Lulus,"Tiga frame berbeda: 1, 61, 120",ekstraksi_frame_*.png
+grayscale,Lulus,"320x240, 120 frame terbaca, 8.00 detik",hasil/grayscale.mp4
+brightness_contrast,Lulus,"320x240, 120 frame terbaca, 8.00 detik",hasil/brightness_contrast.mp4
+frame_difference,Lulus,"320x240, 119 frame terbaca, 7.93 detik",hasil/frame_difference.mp4
+resize,Lulus,"160x120, 120 frame terbaca, 8.00 detik",hasil/resize.mp4
+rotasi_90,Lulus,"240x320, 120 frame terbaca, 8.00 detik",hasil/rotasi_90.mp4
+rotasi_180,Lulus,"320x240, 120 frame terbaca, 8.00 detik",hasil/rotasi_180.mp4
+rotasi_270,Lulus,"240x320, 120 frame terbaca, 8.00 detik",hasil/rotasi_270.mp4
+flip_horizontal,Lulus,"320x240, 120 frame terbaca, 8.00 detik",hasil/flip_horizontal.mp4
+flip_vertikal,Lulus,"320x240, 120 frame terbaca, 8.00 detik",hasil/flip_vertikal.mp4
+slicing,Lulus,"320x240, 45 frame terbaca, 3.00 detik",hasil/slicing.mp4
+watermark,Lulus,"320x240, 120 frame terbaca, 8.00 detik",hasil/watermark.mp4
+salinan,Lulus,"320x240, 120 frame terbaca, 8.00 detik",hasil/salinan.mp4
+Validasi kesalahan dan keamanan file,Lulus,"Video rusak, slicing terbalik, watermark kosong dan penimpaan file asli ditolak; hash input tidak berubah",-
