@@ -46,13 +46,22 @@ python3 -m venv .venv
 | Watermark | Isi teks, posisi, dan ukuran | `cv2.putText` dan penghitungan koordinat teks |
 | Simpan | Klik Proses & Simpan Video, lalu Unduh hasil MP4 | `cv2.VideoWriter`; FFmpeg mengubah codec menjadi H.264 |
 
-Preview frame muncul sebelum proses penuh. Video hasil disimpan permanen di folder `hasil_pengolahan/` dengan nama unik, dan dapat diunduh ke folder pilihan. PNG hasil analisis dapat diunduh. Batas upload Streamlit adalah 100 MB. Pengolahan diterapkan pada seluruh video kecuali slicing. Frame difference menghasilkan N−1 frame karena setiap frame output adalah perbedaan pasangan berurutan. Setiap pengolahan dimulai dari video asli; untuk menerapkan beberapa efek berturut-turut, unggah hasil sebelumnya sebagai input baru.
+Preview frame muncul sebelum proses penuh. Video hasil disimpan sementara selama sesi aplikasi dan dapat diunduh ke perangkat. PNG hasil analisis dapat diunduh. Batas upload Streamlit adalah 100 MB. Pengolahan diterapkan pada seluruh video kecuali slicing. Frame difference menghasilkan N−1 frame karena setiap frame output adalah perbedaan pasangan berurutan. Setiap pengolahan dimulai dari video asli; untuk menerapkan beberapa efek berturut-turut, unggah hasil sebelumnya sebagai input baru.
+
+## Hosting di Streamlit Community Cloud
+
+1. Masuk ke [share.streamlit.io](https://share.streamlit.io/) menggunakan akun GitHub yang memiliki akses admin ke repositori ini.
+2. Pilih **Create app** dan gunakan repositori `Metsue/PROJEKTPMABANGJAGU`, branch `main`, serta entrypoint `app.py`.
+3. Pilih Python 3.12 pada pengaturan lanjutan jika tersedia, lalu pilih **Deploy**.
+4. Uji video contoh dan unggahan MP4 berukuran kecil. Unduh hasil sebelum menutup sesi; penyimpanan server cloud tidak permanen.
+
+Dependensi Python sudah tercantum di `requirements.txt`; `imageio-ffmpeg` menyediakan FFmpeg untuk konversi hasil video. Video besar atau proses panjang dapat melampaui sumber daya layanan gratis.
 
 ## Struktur proyek
 
 - `instal_windows.bat` dan `jalankan_windows.bat`: instalasi dan peluncuran otomatis di Windows.
 - `.streamlit/config.toml`: tema gelap kebiruan dengan aksen oranye keemasan.
-- `hasil_pengolahan/`: dibuat otomatis saat aplikasi berjalan, menyimpan MP4 hasil pengguna.
+- `hasil_pengolahan/`: dibuat sementara untuk tiap sesi aplikasi, menyimpan MP4 sampai pengguna mengunduhnya.
 
 - `app.py`: antarmuka Streamlit berbahasa Indonesia, input, pengaturan, preview, pesan kesalahan, unduh.
 - `processing.py`: fungsi pengolahan video dan frame.

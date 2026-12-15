@@ -28,8 +28,8 @@ st.markdown('''<div class="aj-hero">
 if 'folder' not in st.session_state:
     st.session_state.folder = tempfile.TemporaryDirectory(prefix='tpm_')
 folder = Path(st.session_state.folder.name)
-# Hasil video tetap tersimpan setelah aplikasi ditutup.
-folder_hasil = Path(__file__).resolve().parent / 'hasil_pengolahan'
+# Simpan hasil per sesi agar tidak memenuhi penyimpanan server bersama.
+folder_hasil = folder / 'hasil_pengolahan'
 folder_hasil.mkdir(exist_ok=True)
 
 with st.sidebar:
@@ -40,7 +40,7 @@ with st.sidebar:
     st.divider()
     st.caption('02 / TEKNIK PENGOLAHAN')
     menu = st.radio('Pilih fitur', ['Informasi Video', 'Ekstraksi Frame', 'Grayscale', 'Brightness & Contrast', 'Frame Difference', 'Resize', 'Rotasi', 'Flip', 'Slicing', 'Watermark'])
-    st.caption('File asli tidak ditimpa. Hasil MP4 disimpan di folder hasil_pengolahan dan tidak menyertakan audio.')
+    st.caption('File asli tidak ditimpa. Unduh hasil MP4 sebelum menutup sesi; hasil tidak menyertakan audio.')
 
 if uploaded is None and not contoh:
     st.info('Pilih video MP4 pada menu di sebelah kiri atau aktifkan video contoh.')
@@ -170,7 +170,7 @@ try:
     if hasil and hasil[0] == sig and Path(hasil[1]).exists():
         dst = Path(hasil[1])
         st.success('Video berhasil diproses dan disimpan sebagai file baru.')
-        st.caption(f'Lokasi file: hasil_pengolahan/{dst.name}')
+        st.caption('Hasil tersimpan sementara selama sesi ini. Unduh MP4 untuk menyimpannya di perangkat Anda.')
         left, right = st.columns(2)
         with left:
             st.markdown('**Video asli**')
